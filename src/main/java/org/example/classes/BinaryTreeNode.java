@@ -1,5 +1,8 @@
 package org.example.classes;
 
+import org.example.generator.Generatable;
+
+@Generatable
 public class BinaryTreeNode {
     private Integer data;
     private BinaryTreeNode left;
@@ -29,5 +32,21 @@ public class BinaryTreeNode {
 
     public void setRight(BinaryTreeNode right) {
         this.right = right;
+    }
+
+    @Override
+    public String toString() {
+        String leftString = "null";
+        if (this.left != null) {
+            leftString = this.left.toString();
+        }
+        String rightString = "null";
+        if (this.right != null) {
+            rightString = this.right.toString();
+        }
+        return "BinaryTreeNode(data: " + this.data +
+                ", left: " + leftString +
+                ", right: " + rightString +
+                ")";
     }
 }
