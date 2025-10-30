@@ -122,11 +122,12 @@ public class Generator {
             }
         }
 
-        // Конструктор с минимальным числом параметров
+        // Берём конструкторы в случайном порядке
         Constructor<?>[] ctors = type.getDeclaredConstructors();
-        Arrays.sort(ctors, Comparator.comparingInt(Constructor::getParameterCount));
+        List<Constructor<?>> shuffled = new ArrayList<>(Arrays.asList(ctors));
+        Collections.shuffle(shuffled, rnd);
 
-        for (Constructor<?> ctor : ctors) {
+        for (Constructor<?> ctor : shuffled) {
             try {
                 ctor.setAccessible(true);
                 Class<?>[] ptypes = ctor.getParameterTypes();
@@ -149,7 +150,8 @@ public class Generator {
                     }
                 }
                 return ctor.newInstance(args);
-            } catch (Exception ignored) {
+            } catch (Throwable ignore) {
+                // пробуем следующий случайный конструктор
             }
         }
 
