@@ -82,6 +82,11 @@ public class Generator {
 
         // Заполняем поля объекта
         for (var field : clazz.getDeclaredFields()) {
+            // Пропускаем статические поля
+            if (Modifier.isStatic(field.getModifiers())) {
+                continue;
+            }
+
             field.setAccessible(true);
             var fieldType = field.getType();
             Object value;
